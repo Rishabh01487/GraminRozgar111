@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GraminRozgar - Village Employment Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="notification" id="notification"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-village"></i>
+                <span>GraminRozgar</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#jobs" class="nav-link">Find Jobs</a>
+                <a href="#transport" class="nav-link">Transport</a>
+                <a href="#schemes" class="nav-link">Govt Schemes</a>
+                <a href="#post-job" class="nav-link">Post Job</a>
+                <a href="#dashboard" class="nav-link">Dashboard</a>
+            </div>
+            <div class="nav-actions">
+                <div class="user-info" id="userInfo" style="display:none;">
+                    <span id="userName"></span>
+                    <button class="btn-logout" onclick="logout()">Logout</button>
+                </div>
+                <div class="auth-buttons" id="authButtons">
+                    <button class="btn btn-outline" onclick="showLoginModal()">Login</button>
+                    <button class="btn btn-primary" onclick="showRegisterModal()">Register</button>
+                </div>
+                <button class="menu-toggle" onclick="toggleMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Creating Self-Sufficient Villages</h1>
+                <p class="tagline">Where every skill finds job, and every need finds service within the community</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="scrollToSection('jobs')">
+                        <i class="fas fa-search"></i> Find Jobs
+                    </button>
+                    <button class="btn btn-secondary" onclick="showPostJobModal()">
+                        <i class="fas fa-briefcase"></i> Post Job
+                    </button>
+                    <button class="btn btn-outline" onclick="scrollToSection('transport')">
+                        <i class="fas fa-car"></i> Book Transport
+                    </button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number" id="jobsCount">0</div>
+                        <div class="stat-label">Jobs Available</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="providersCount">0</div>
+                        <div class="stat-label">Service Providers</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="villagesCount">0</div>
+                        <div class="stat-label">Villages Served</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="schemesCount">0</div>
+                        <div class="stat-label">Govt Schemes</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="floating-cards">
+                    <div class="floating-card card1">
+                        <i class="fas fa-tools"></i>
+                        <span>Skill Workers</span>
+                    </div>
+                    <div class="floating-card card2">
+                        <i class="fas fa-car"></i>
+                        <span>Transport</span>
+                    </div>
+                    <div class="floating-card card3">
+                        <i class="fas fa-landmark"></i>
+                        <span>Govt Schemes</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="jobs" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Available Jobs in Your Area</h2>
+                <p>Browse and apply for jobs matching your skills</p>
+            </div>
+            <div class="filters">
+                <div class="filter-group">
+                    <select id="jobCategory" class="filter-select">
+                        <option value="">All Categories</option>
+                    </select>
+                    <select id="jobLocation" class="filter-select">
+                        <option value="">All Locations</option>
+                    </select>
+                    <select id="jobType" class="filter-select">
+                        <option value="">All Types</option>
+                        <option value="fulltime">Full Time</option>
+                        <option value="parttime">Part Time</option>
+                        <option value="contract">Contract</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="filterJobs()">
+                        <i class="fas fa-filter"></i> Filter
+                    </button>
+                </div>
+            </div>
+            <div class="jobs-grid" id="jobsGrid"></div>
+            <div class="text-center">
+                <button class="btn btn-outline" onclick="loadMoreJobs()">
+                    <i class="fas fa-plus"></i> Load More Jobs
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="transport" class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>Transport Services</h2>
+                <p>Book transport for travel within and between villages</p>
+            </div>
+            <div class="transport-grid">
+                <div class="transport-card">
+                    <div class="transport-icon">
+                        <i class="fas fa-taxi"></i>
+                    </div>
+                    <h3>Auto Rickshaw</h3>
+                    <p>Short distance travel within village</p>
+                    <div class="transport-price">₹20-50/km</div>
+                    <button class="btn btn-primary" onclick="bookTransport('auto')">
+                        <i class="fas fa-calendar-alt"></i> Book Now
+                    </button>
+                </div>
+                <div class="transport-card">
+                    <div class="transport-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3>Goods Transport</h3>
+                    <p>Transport goods between villages</p>
+                    <div class="transport-price">₹500-2000/trip</div>
+                    <button class="btn btn-primary" onclick="bookTransport('goods')">
+                        <i class="fas fa-calendar-alt"></i> Book Now
+                    </button>
+                </div>
+                <div class="transport-card">
+                    <div class="transport-icon">
+                        <i class="fas fa-bus"></i>
+                    </div>
+                    <h3>Bus Service</h3>
+                    <p>Daily commute to nearby towns</p>
+                    <div class="transport-price">₹50-200/trip</div>
+                    <button class="btn btn-primary" onclick="bookTransport('bus')">
+                        <i class="fas fa-calendar-alt"></i> Book Now
+                    </button>
+                </div>
+                <div class="transport-card">
+                    <div class="transport-icon">
+                        <i class="fas fa-tractor"></i>
+                    </div>
+                    <h3>Tractor Rental</h3>
+                    <p>Agricultural and construction work</p>
+                    <div class="transport-price">₹1000/day</div>
+                    <button class="btn btn-primary" onclick="bookTransport('tractor')">
+                        <i class="fas fa-calendar-alt"></i> Book Now
+                    </button>
+                </div>
+            </div>
+            <div class="booking-form" id="transportForm" style="display:none;">
+                <h3>Book Transport Service</h3>
+                <form id="bookingForm" onsubmit="submitBooking(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Service Type</label>
+                            <select id="serviceType" required>
+                                <option value="">Select Service</option>
+                                <option value="auto">Auto Rickshaw</option>
+                                <option value="goods">Goods Transport</option>
+                                <option value="bus">Bus Service</option>
+                                <option value="tractor">Tractor Rental</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Pickup Location</label>
+                            <input type="text" id="pickupLocation" required placeholder="Enter pickup location">
+                        </div>
+                        <div class="form-group">
+                            <label>Destination</label>
+                            <input type="text" id="destination" required placeholder="Enter destination">
+                        </div>
+                        <div class="form-group">
+                            <label>Date</label>
+                            <input type="date" id="bookingDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Time</label>
+                            <input type="time" id="bookingTime" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Contact Number</label>
+                            <input type="tel" id="contactNumber" required placeholder="Your contact number">
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" onclick="cancelBooking()">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Book Now</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section id="schemes" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Government Employment Schemes</h2>
+                <p>Apply for government schemes and guaranteed employment</p>
+            </div>
+            <div class="schemes-grid" id="schemesGrid"></div>
+            <div class="scheme-form" id="schemeApplication" style="display:none;">
+                <h3>Apply for Government Scheme</h3>
+                <form id="schemeForm" onsubmit="submitSchemeApplication(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Select Scheme</label>
+                            <select id="selectedScheme" required>
+                                <option value="">Select Scheme</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="applicantName" required placeholder="Enter your full name">
+                        </div>
+                        <div class="form-group">
+                            <label>Aadhaar Number</label>
+                            <input type="text" id="aadhaarNumber" required placeholder="12-digit Aadhaar number">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" id="applicantPhone" required placeholder="10-digit mobile number">
+                        </div>
+                        <div class="form-group">
+                            <label>Village</label>
+                            <select id="applicantVillage" required>
+                                <option value="">Select Village</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Skills (if any)</label>
+                            <input type="text" id="applicantSkills" placeholder="Your skills (comma separated)">
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" onclick="cancelSchemeApplication()">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Submit Application</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section id="post-job" class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>Post a Job Requirement</h2>
+                <p>Looking for skilled workers? Post your job requirements here</p>
+            </div>
+            <form id="postJobForm" onsubmit="submitJobPost(event)">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Job Title *</label>
+                        <input type="text" id="jobTitle" required placeholder="e.g., Need Carpenter for Furniture Work">
+                    </div>
+                    <div class="form-group">
+                        <label>Job Category *</label>
+                        <select id="postJobCategory" required>
+                            <option value="">Select Category</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Location *</label>
+                        <select id="postJobLocation" required>
+                            <option value="">Select Village</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Budget *</label>
+                        <input type="text" id="jobBudget" required placeholder="e.g., ₹2000-5000">
+                    </div>
+                    <div class="form-group">
+                        <label>Duration *</label>
+                        <input type="text" id="jobDuration" required placeholder="e.g., 3 days">
+                    </div>
+                    <div class="form-group">
+                        <label>Required Skills *</label>
+                        <div class="skill-input-group">
+                            <input type="text" id="requiredSkills" placeholder="Add skills (comma separated)">
+                            <button type="button" class="btn btn-sm" onclick="addRequiredSkills()">
+                                <i class="fas fa-plus"></i> Add
+                            </button>
+                        </div>
+                        <div class="skills-tags" id="requiredSkillsTags"></div>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Job Description *</label>
+                        <textarea id="jobDescription" rows="4" required placeholder="Describe the job in detail..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Contact Person *</label>
+                        <input type="text" id="contactPerson" required placeholder="Your name">
+                    </div>
+                    <div class="form-group">
+                        <label>Contact Number *</label>
+                        <input type="tel" id="contactPhone" required placeholder="Your phone number">
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> Post Job
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section id="dashboard" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Your Dashboard</h2>
+                <p>Manage your jobs, applications, and bookings</p>
+            </div>
+            <div class="dashboard-container" id="dashboardContent">
+                <div class="login-prompt">
+                    <i class="fas fa-user-circle"></i>
+                    <h3>Please Login to View Dashboard</h3>
+                    <p>Login to see your job applications, posted jobs, and bookings</p>
+                    <button class="btn btn-primary" onclick="showLoginModal()">
+                        <i class="fas fa-sign-in-alt"></i> Login Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-village"></i>
+                        <span>GraminRozgar</span>
+                    </div>
+                    <p class="footer-tagline">Creating self-sufficient villages where every skill finds job, and every need finds service</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#jobs">Find Jobs</a></li>
+                        <li><a href="#transport">Transport Services</a></li>
+                        <li><a href="#schemes">Government Schemes</a></li>
+                        <li><a href="#post-job">Post a Job</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="showRegisterModal('seeker')">Job Seeker Registration</a></li>
+                        <li><a href="#" onclick="showRegisterModal('provider')">Service Provider Registration</a></li>
+                        <li><a href="#" onclick="scrollToSection('transport')">Transport Booking</a></li>
+                        <li><a href="#" onclick="scrollToSection('schemes')">Scheme Applications</a></li>
+                        <li><a href="#" onclick="showPostJobModal()">Post Job Requirements</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <div class="contact-info">
+                        <p><i class="fas fa-phone"></i> Toll Free: 1800-123-4567</p>
+                        <p><i class="fas fa-envelope"></i> support@graminrozgar.com</p>
+                        <p><i class="fas fa-map-marker-alt"></i> GraminRozgar HQ, New Delhi</p>
+                        <p><i class="fas fa-clock"></i> Mon-Sat: 9:00 AM - 6:00 PM</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 GraminRozgar. All rights reserved.</p>
+                <div class="footer-links-bottom">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Help Center</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('loginModal')">&times;</button>
+            <h2>Login to GraminRozgar</h2>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="loginPhone" required placeholder="Enter 10-digit phone number">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" required placeholder="Enter your password">
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+            </form>
+            <p class="text-center">
+                New user? <a href="#" onclick="closeModal('loginModal'); showRegisterModal()">Register here</a>
+            </p>
+        </div>
+    </div>
+
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('registerModal')">&times;</button>
+            <h2>Register on GraminRozgar</h2>
+            <div class="register-tabs">
+                <button class="tab-btn active" onclick="switchRegisterTab('seeker')">
+                    <i class="fas fa-user-tie"></i> Job Seeker
+                </button>
+                <button class="tab-btn" onclick="switchRegisterTab('provider')">
+                    <i class="fas fa-tools"></i> Service Provider
+                </button>
+            </div>
+            
+            <form id="seekerForm" onsubmit="handleSeekerRegistration(event)">
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" id="seekerName" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" id="seekerPhone" required placeholder="10-digit mobile number">
+                </div>
+                <div class="form-group">
+                    <label>Password *</label>
+                    <input type="password" id="seekerPassword" required placeholder="Create a password">
+                </div>
+                <div class="form-group">
+                    <label>Village *</label>
+                    <select id="seekerVillage" required>
+                        <option value="">Select Your Village</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Your Skills</label>
+                    <div class="skill-input-group">
+                        <input type="text" id="seekerSkills" placeholder="e.g., Carpenter, Driver">
+                        <button type="button" class="btn btn-sm" onclick="addSeekerSkill()">
+                            <i class="fas fa-plus"></i> Add
+                        </button>
+                    </div>
+                    <div class="skills-tags" id="seekerSkillsTags"></div>
+                </div>
+                <div class="form-group">
+                    <label>Do you have MGNREGA Job Card?</label>
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" name="hasJobCard" value="yes"> Yes
+                        </label>
+                        <label>
+                            <input type="radio" name="hasJobCard" value="no"> No
+                        </label>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-user-plus"></i> Register as Job Seeker
+                </button>
+            </form>
+
+            <form id="providerForm" onsubmit="handleProviderRegistration(event)" style="display: none;">
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" id="providerName" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" id="providerPhone" required placeholder="10-digit mobile number">
+                </div>
+                <div class="form-group">
+                    <label>Password *</label>
+                    <input type="password" id="providerPassword" required placeholder="Create a password">
+                </div>
+                <div class="form-group">
+                    <label>Village *</label>
+                    <select id="providerVillage" required>
+                        <option value="">Select Your Village</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Service Category *</label>
+                    <select id="serviceCategory" required>
+                        <option value="">Select Category</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Your Skills/Services *</label>
+                    <div class="skill-input-group">
+                        <input type="text" id="providerSkills" placeholder="e.g., Plumbing, Electrical Work">
+                        <button type="button" class="btn btn-sm" onclick="addProviderSkill()">
+                            <i class="fas fa-plus"></i> Add
+                        </button>
+                    </div>
+                    <div class="skills-tags" id="providerSkillsTags"></div>
+                </div>
+                <div class="form-group">
+                    <label>Experience (Years)</label>
+                    <input type="number" id="experience" placeholder="e.g., 5">
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-user-plus"></i> Register as Service Provider
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
